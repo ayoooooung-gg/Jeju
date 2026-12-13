@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>제주 2박 3일 여행</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface-1: #0e0e11;
+      --surface-2: #16161b;
+      --border: #24242c;
+      --border-hover: #383844;
+      --text: #f4f4f6;
+      --text-muted: #9393a3;
+      --text-dim: #626272;
+      --accent: #ffffff;
+      --bus: #60a5fa;
+      --taxi: #fbbf24;
+      --ship: #34d399;
+      --naver: #03c75a;
+      --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      font-size: 15px;
+      line-height: 1.5;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 40px);
+      letter-spacing: -0.02em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-top {
+      max-width: 680px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.3;
+      gap: 2px;
+    }
+
+    .tab-btn .tab-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.72;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .tab-btn.active .tab-sub {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Route Map Card */
+    .route-map-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px 12px;
+      margin-bottom: 24px;
+    }
+
+    .route-map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .route-map-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .route-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-line {
+      width: 12px;
+      height: 2px;
+      border-radius: 1px;
+    }
+
+    .route-svg-wrap {
+      width: 100%;
+      background: #070709;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .route-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Place Card */
+    .place-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .place-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .place-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .place-time {
+      font-family: var(--font-main);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .place-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: keep-all;
+    }
+
+    .naver-link {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--naver);
+      text-decoration: none;
+      border-radius: 7px;
+      border: 1px solid rgba(3, 199, 90, 0.3);
+      background: rgba(3, 199, 90, 0.08);
+    }
+    .naver-link:hover {
+      background: rgba(3, 199, 90, 0.18);
+    }
+
+    .place-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Candidate list inside place card */
+    .candidates {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cand-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .cand-info {
+      min-width: 0;
+    }
+
+    .cand-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cand-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .cand-link {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--naver);
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid rgba(3, 199, 90, 0.3);
+      background: rgba(3, 199, 90, 0.06);
+    }
+
+    /* Transit Connector (NO BOX, 3 lines: [badge + time] / [route] / [duration · price]) */
+    .transit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 20px 8px 20px 22px;
+      margin-left: 18px;
+      border-left: 1.5px solid var(--border);
+      position: relative;
+    }
+
+    .stop-walk {
+      padding: 14px 8px 4px 22px;
+      margin-left: 18px;
+      border-left: 1.5px solid var(--border);
+      position: relative;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .stop-walk::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 62%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .transit-body {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .taxi-badge-link {
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .taxi-badge-link:hover {
+      background: rgba(251, 191, 36, 0.24);
+    }
+
+    .bus-link {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bus);
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .bus-link:hover {
+      background: rgba(96, 165, 250, 0.22);
+    }
+
+    /* Bus Timetable Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .tt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .tt-time {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .tt-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .transit-row::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-hover);
+    }
+
+    .transit-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .transit-badge {
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-bus {
+      color: var(--bus);
+      background: rgba(96, 165, 250, 0.14);
+    }
+
+    .badge-taxi {
+      color: var(--taxi);
+      background: rgba(251, 191, 36, 0.14);
+    }
+
+    .badge-ship {
+      color: var(--ship);
+      background: rgba(52, 211, 153, 0.14);
+    }
+
+    .badge-walk {
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .transit-time {
+      font-family: var(--font-main);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .transit-route {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .transit-meta {
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Info Box */
+    .info-section {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .budget-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .budget-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .budget-name {
+      color: var(--text-muted);
+    }
+
+    .budget-val {
+      font-weight: 700;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand-title">제주 2박 3일</div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('day1', this)"><span>1일차</span><span class="tab-sub">12월 31일</span></button>
+    <button class="tab-btn" onclick="switchTab('day2', this)"><span>2일차</span><span class="tab-sub">1월 1일</span></button>
+    <button class="tab-btn" onclick="switchTab('day3', this)"><span>3일차</span><span class="tab-sub">1월 2일</span></button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- 1일차 -->
+  <div id="day1" class="tab-content active">
+    <div class="route-map-card">
+      <div class="route-map-head">
+        <span class="route-map-title">1일차 이동 노선</span>
+        <div class="route-legend">
+          <span class="legend-item"><span class="legend-line" style="background:var(--bus)"></span>버스</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--taxi)"></span>택시</span>
+        </div>
+      </div>
+      <div class="route-svg-wrap" id="map-day1"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">8시</span>
+            <span class="place-name">목포항국제여객선터미널</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/17268732" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-ship">여객선</span>
+          <span class="transit-time">8시 30분</span>
+        </div>
+        <div class="transit-route">목포항 → 제주항 (퀸제누비아2)</div>
+        <div class="transit-meta">12시 45분 도착 예정</div></div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">12시 45분</span>
+            <span class="place-name">제주연안여객터미널</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/11831628" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="stop-walk">국제여객선터미널 정류장까지 도보 2분</div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-bus">415번 버스</span>
+          <span class="transit-time">13시 / 13시 30분</span>
+            <button type="button" class="bus-link" onclick="openBusModal('bus1')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="시간표"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+        </div>
+        <div class="transit-route">국제여객선터미널 → 동광양</div>
+        <div class="transit-meta">20분 예상</div>
+      </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">14시</span>
+            <span class="place-name">동광양 점심</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/search/%EB%8F%99%EA%B4%91%EC%96%91%20%EB%A7%9B%EC%A7%91" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="candidates">
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">류가츠케멘 제주본점</div>
+              <div class="cand-meta">농후츠케멘 14,000원 · 10시~19시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/2082465603" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">김지훈고기국수 제주본점</div>
+              <div class="cand-meta">고기국수 10,000원 · 9시~21시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/1261754373" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">순이네해장국</div>
+              <div class="cand-meta">해장국 · 8시 30분~20시 30분</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/16709990" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <a class="transit-badge badge-taxi taxi-badge-link" href="https://map.kakao.com/link/by/car/%EB%8F%99%EA%B4%91%EC%96%91,33.502011,126.532351/%EC%84%B1%EC%9D%B4%EC%8B%9C%EB%8F%8C%EB%AA%A9%EC%9E%A5,33.347048,126.327198" target="_blank">택시</a>
+          <span class="transit-time">15시</span>
+        </div>
+        <div class="transit-route">동광양 → 성이시돌목장</div>
+        <div class="transit-meta">41분 예상 · 약 28,900원</div></div>
+        
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">16시</span>
+            <span class="place-name">성이시돌목장 · 우유부단</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/12049000" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="place-sub">우유부단 아이스크림 5,000원 · 10시~18시</div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <a class="transit-badge badge-taxi taxi-badge-link" href="https://map.kakao.com/link/by/car/%EC%84%B1%EC%9D%B4%EC%8B%9C%EB%8F%8C%EB%AA%A9%EC%9E%A5,33.347048,126.327198/%EC%8A%A4%ED%85%8C%EC%9D%B4%EB%94%94%EC%95%A4%EB%94%94%ED%92%80%EB%B9%8C%EB%9D%BC,33.245739,126.206847" target="_blank">택시</a>
+          <span class="transit-time">16시 30분</span>
+        </div>
+        <div class="transit-route">성이시돌목장 → 스테이디앤디풀빌라</div>
+        <div class="transit-meta">35분 예상 · 약 19,800원</div></div>
+        
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">17시</span>
+            <span class="place-name">숙소 체크인</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop-walk">대정농공단지입구 정류장까지 도보 19분</div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-bus">202번 버스</span>
+          <span class="transit-time">19시 5분</span>
+            <button type="button" class="bus-link" onclick="openBusModal('bus2')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="시간표"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+        </div>
+        <div class="transit-route">대정농공단지입구 → 사계리동동</div>
+        <div class="transit-meta">27분 예상</div>
+      </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">20시</span>
+            <span class="place-name">사계 주변 식당</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/search/%EC%82%AC%EA%B3%84%20%EB%A7%9B%EC%A7%91" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="candidates">
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">산방양꼬치</div>
+              <div class="cand-meta">양꼬치 15,000원 · 16시~23시 30분</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/1258226660" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">해녀밥상 제주산방산점</div>
+              <div class="cand-meta">해녀밥상 정식 18,000원 · 10시~21시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/1152125771" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">회양과국수군 제주산방산점</div>
+              <div class="cand-meta">물회 39,000원 · 10시~21시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/37696163" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-walk">도보</span>
+        </div>
+        <div class="transit-route">사계리동동 정류장 → 사계 · 용머리해안</div>
+        <div class="transit-meta">15분 예상</div></div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">20시 30분</span>
+            <span class="place-name">사계 · 용머리해안</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/search/%EC%82%AC%EA%B3%84%ED%95%B4%EB%B3%80" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <a class="transit-badge badge-taxi taxi-badge-link" href="https://map.kakao.com/link/by/car/%EC%82%AC%EA%B3%84%ED%95%B4%EB%B3%80,33.228658,126.308598/%EC%8A%A4%ED%85%8C%EC%9D%B4%EB%94%94%EC%95%A4%EB%94%94%ED%92%80%EB%B9%8C%EB%9D%BC,33.245739,126.206847" target="_blank">택시</a>
+          <span class="transit-time">21시</span>
+        </div>
+        <div class="transit-route">사계 → 스테이디앤디풀빌라</div>
+        <div class="transit-meta">21분 예상 · 약 12,700원</div></div>
+        
+      </div>
+
+    </div>
+
+    <!-- 인근 편의시설 -->
+    <div class="info-section">
+      <div class="info-label">인근 편의시설</div>
+      <div class="cand-item">
+        <div class="cand-info">
+          <div class="cand-name">3분마트 스테이디앤디점</div>
+          <div class="cand-meta">숙소 건물 1층 · 24시간 운영</div>
+        </div>
+        <a class="cand-link" href="https://map.naver.com/p/entry/place/1547840728" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2일차 -->
+  <div id="day2" class="tab-content">
+    <div class="route-map-card">
+      <div class="route-map-head">
+        <span class="route-map-title">2일차 이동 노선</span>
+        <div class="route-legend">
+          <span class="legend-item"><span class="legend-line" style="background:var(--bus)"></span>버스</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--taxi)"></span>택시</span>
+        </div>
+      </div>
+      <div class="route-svg-wrap" id="map-day2"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">11시</span>
+            <span class="place-name">스테이디앤디풀빌라</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/1323220052" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="stop-walk">대정농공단지입구 정류장까지 도보 19분</div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-bus">202번 버스</span>
+          <span class="transit-time">11시 10분</span>
+            <button type="button" class="bus-link" onclick="openBusModal('bus3')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="시간표"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+        </div>
+        <div class="transit-route">대정농공단지입구 → 하모2리</div>
+        <div class="transit-meta">12분 예상</div>
+      </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">12시</span>
+            <span class="place-name">하모2리 점심</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/search/%EB%AA%A8%EC%8A%AC%ED%8F%AC%20%EB%A7%9B%EC%A7%91" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="candidates">
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">순희네식당</div>
+              <div class="cand-meta">모슬포항 · 064-794-3345</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/1729666281" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">제주할망밥상 모슬포점</div>
+              <div class="cand-meta">그날정식 18,000원 · 9시~20시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/882119676" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">미영이네식당</div>
+              <div class="cand-meta">고등어회 · 11시 30분~22시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/13434137" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop-walk">하모체육공원 정류장까지 도보 3분</div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-bus">255번 버스</span>
+          <span class="transit-time">13시 17분</span>
+            <button type="button" class="bus-link" onclick="openBusModal('bus4')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="시간표"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+        </div>
+        <div class="transit-route">하모체육공원 → 제주신화월드테마파크</div>
+        <div class="transit-meta">24분 예상</div>
+      </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">14시</span>
+            <span class="place-name">모모쥬동물원</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/2027723820" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="place-sub">2시간 이용권 · 10시~19시 · 네이버 예매 16,000원</div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-walk">도보</span>
+        </div>
+        <div class="transit-route">모모쥬동물원 → 제주신화월드</div></div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">16시</span>
+            <span class="place-name">제주신화월드</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%A0%ED%99%94%EC%9B%94%EB%93%9C" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="place-sub">신세계 · 기념품샵 등</div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <a class="transit-badge badge-taxi taxi-badge-link" href="https://map.kakao.com/link/by/car/%EC%A0%9C%EC%A3%BC%EC%8B%A0%ED%99%94%EC%9B%94%EB%93%9C,33.305033,126.312484/%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A4%91%EB%AC%B8%EC%A0%90,33.262811,126.395379" target="_blank">택시</a>
+          <span class="transit-time">저녁</span>
+        </div>
+        <div class="transit-route">제주신화월드 → 숙성도 중문점</div>
+        <div class="transit-meta">15분 예상 · 약 11,900원</div></div>
+        
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">18시</span>
+            <span class="place-name">숙성도 중문점</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/1146342571" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="place-sub">삼겹·목살 23,000원 · 11시 30분~22시</div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <a class="transit-badge badge-taxi taxi-badge-link" href="https://map.kakao.com/link/by/car/%EC%88%99%EC%84%B1%EB%8F%84%20%EC%A4%91%EB%AC%B8%EC%A0%90,33.262811,126.395379/%EC%8A%A4%ED%85%8C%EC%9D%B4%EB%94%94%EC%95%A4%EB%94%94%ED%92%80%EB%B9%8C%EB%9D%BC,33.245739,126.206847" target="_blank">택시</a>
+          <span class="transit-time">식사 후</span>
+        </div>
+        <div class="transit-route">숙성도 중문점 → 스테이디앤디풀빌라</div>
+        <div class="transit-meta">33분 예상 · 약 19,800원</div></div>
+        
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3일차 -->
+  <div id="day3" class="tab-content">
+    <div class="route-map-card">
+      <div class="route-map-head">
+        <span class="route-map-title">3일차 이동 노선</span>
+        <div class="route-legend">
+          <span class="legend-item"><span class="legend-line" style="background:var(--bus)"></span>버스</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--taxi)"></span>택시</span>
+        </div>
+      </div>
+      <div class="route-svg-wrap" id="map-day3"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">11시</span>
+            <span class="place-name">숙소 체크아웃</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/1323220052" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <a class="transit-badge badge-taxi taxi-badge-link" href="https://map.kakao.com/link/by/car/%EC%8A%A4%ED%85%8C%EC%9D%B4%EB%94%94%EC%95%A4%EB%94%94%ED%92%80%EB%B9%8C%EB%9D%BC,33.245739,126.206847/%EB%A7%8C%EB%82%98%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C,33.39213,126.24057" target="_blank">택시</a>
+          <span class="transit-time">11시</span>
+        </div>
+        <div class="transit-route">숙소 → 만나김치찌개</div>
+        <div class="transit-meta">32분 예상 · 약 20,600원</div></div>
+        
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">11시 30분</span>
+            <span class="place-name">만나김치찌개</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/2096282655" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="place-sub">흑돼지김치찌개 10,000원 · 9시~21시</div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-walk">도보</span>
+        </div>
+        <div class="transit-route">만나김치찌개 → 협재해수욕장</div>
+        <div class="transit-meta">7분 예상</div></div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">12시 30분</span>
+            <span class="place-name">협재해수욕장</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/11491807" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="stop-walk">한림공원 정류장까지 도보 8분</div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-bus">202번 버스</span>
+          <span class="transit-time">12시 47분 / 13시 8분</span>
+            <button type="button" class="bus-link" onclick="openBusModal('bus5')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="시간표"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+        </div>
+        <div class="transit-route">한림공원 → 서문시장</div>
+        <div class="transit-meta">1시간 30분 예상</div>
+      </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">15시</span>
+            <span class="place-name">칠성로 쇼핑거리</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/search/%EC%B9%A0%EC%84%B1%EB%A1%9C%20%EC%87%BC%ED%95%91%EA%B1%B0%EB%A6%AC" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+        <div class="candidates">
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">aeae 제주점</div>
+              <div class="cand-meta">11시~21시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/2062373933" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">칼하트 WIP 제주점</div>
+              <div class="cand-meta">11시~21시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/1580490330" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="cand-item">
+            <div class="cand-info">
+              <div class="cand-name">디스이즈네버댓 제주</div>
+              <div class="cand-meta">11시~21시</div>
+            </div>
+            <a class="cand-link" href="https://map.naver.com/p/entry/place/1707340229" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop-walk">종합어시장 정류장까지 도보 4분</div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-bus">411 · 415번 버스</span>
+          <span class="transit-time">15시 42분 / 15시 48분</span>
+            <button type="button" class="bus-link" onclick="openBusModal('bus6')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="시간표"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+        </div>
+        <div class="transit-route">종합어시장 → 국제여객선터미널(종점)</div>
+        <div class="transit-meta">7분 예상</div>
+      </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-head">
+          <div class="place-left">
+            <span class="place-time">16시</span>
+            <span class="place-name">제주국제여객선터미널</span>
+          </div>
+          <a class="naver-link" href="https://map.naver.com/p/entry/place/16986044" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="지도"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        </div>
+      </div>
+
+      <div class="transit-row">
+        <div class="transit-body">
+        <div class="transit-top">
+          <span class="transit-badge badge-ship">여객선</span>
+          <span class="transit-time">16시 45분</span>
+        </div>
+        <div class="transit-route">제주항 → 목포항 (퀸제누비아2)</div>
+        <div class="transit-meta">21시 도착 예정</div></div>
+      </div>
+
+    </div>
+    <div class="info-section">
+      <div class="info-label">지출 예상</div>
+      <div class="budget-list">
+        <div class="budget-row">
+          <span class="budget-name">택시</span>
+          <span class="budget-val">113,700원</span>
+        </div>
+        <div class="budget-row">
+          <span class="budget-name">식비</span>
+          <span class="budget-val">305,000원</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="modal-backdrop" id="busModal" onclick="if(event.target===this) closeBusModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="busModalTitle"></div>
+      <button type="button" class="modal-close" onclick="closeBusModal()">✕</button>
+    </div>
+    <div class="modal-sub" id="busModalSub"></div>
+    <div class="tt-list" id="busModalList"></div>
+  </div>
+</div>
+
+<script>
+
+  const BUS_DATA = {
+    bus1: {
+      title: "415번 버스 시간표",
+      sub: "국제여객선터미널(도보 2분) → 동광양 · 배차 15~35분",
+      rows: [
+        ["13시 → 13시 20분", "415번"],
+        ["13시 19분 → 13시 33분", "415번"],
+        ["13시 29분 → 13시 40분", "425-2번"],
+        ["13시 30분 → 13시 50분", "415번"],
+        ["06시 ~ 21시 40분", "첫차 ~ 막차"]
+      ]
+    },
+    bus2: {
+      title: "202번 버스 시간표",
+      sub: "대정농공단지입구(숙소에서 도보 19분) → 사계리동동",
+      rows: [
+        ["19시 36분 → 20시 3분", "27분 예상"],
+        ["20시 53분 → 21시 20분", "27분 예상"],
+        ["21시 44분 → 22시 12분", "막차"]
+      ]
+    },
+    bus3: {
+      title: "202번 버스 시간표",
+      sub: "대정농공단지입구(숙소에서 도보 19분) → 하모2리",
+      rows: [
+        ["10시 26분 → 10시 38분", "12분 예상"],
+        ["10시 36분 → 10시 48분", "12분 예상"],
+        ["11시대 이후", "10~25분 간격"]
+      ]
+    },
+    bus4: {
+      title: "255번 · 253번 버스 시간표",
+      sub: "하모체육공원(식당가에서 도보 3분) → 제주신화월드",
+      rows: [
+        ["13시 13분 → 13시 47분", "253번"],
+        ["13시 17분 → 13시 42분", "255번"],
+        ["14시 3분 → 14시 26분", "255번"],
+        ["14시 13분 → 14시 47분", "253번"],
+        ["06시 15분 ~ 21시 45분", "255번 첫차 ~ 막차"]
+      ]
+    },
+    bus5: {
+      title: "202번 버스 시간표",
+      sub: "한림공원(협재해수욕장에서 도보 8분) → 서문시장",
+      rows: [
+        ["12시 56분 출발", "한림 출발 기준"],
+        ["13시 16분 출발", "한림 출발 기준"],
+        ["13시 21분 → 14시 48분", "1시간 27분 예상"],
+        ["13시 36분 출발", "한림 출발 기준"]
+      ]
+    },
+    bus6: {
+      title: "411 · 415번 버스 시간표",
+      sub: "종합어시장(칠성로에서 도보 4분) → 국제여객선터미널",
+      rows: [
+        ["15시 24분 → 15시 31분", "415번"],
+        ["15시 38분 → 15시 43분", "425-2번"],
+        ["15시 44분 → 15시 51분", "415번"],
+        ["15시 59분 → 16시 6분", "415번"],
+        ["16시 23분 → 16시 31분", "411번"],
+        ["16시 58분 → 17시 6분", "411번"]
+      ]
+    }
+  };
+
+  function openBusModal(key) {
+    const data = BUS_DATA[key];
+    if (!data) return;
+    document.getElementById("busModalTitle").textContent = data.title;
+    document.getElementById("busModalSub").textContent = data.sub;
+    document.getElementById("busModalList").innerHTML = data.rows.map(([t, n]) =>
+      `<div class="tt-row"><span class="tt-time">${t}</span><span class="tt-note">${n}</span></div>`
+    ).join("");
+    document.getElementById("busModal").classList.add("open");
+  }
+
+  function closeBusModal() {
+    document.getElementById("busModal").classList.remove("open");
+  }
+
+  function switchTab(tabId, el) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+
+    el.classList.add('active');
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  (function renderJejuMaps() {
+    const W = 600, H = 340;
+    function proj(lat, lng) {
+      const x = ((lng - 126.10) / (127.00 - 126.10)) * 550 + 25;
+      const y = ((33.59 - lat) / (33.59 - 33.17)) * 290 + 25;
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    }
+
+    const coast = [
+      [33.520, 126.535], [33.516, 126.495], [33.505, 126.445], [33.480, 126.380],
+      [33.465, 126.320], [33.425, 126.265], [33.395, 126.235], [33.350, 126.185],
+      [33.305, 126.162], [33.265, 126.178], [33.240, 126.205], [33.215, 126.248],
+      [33.198, 126.290], [33.228, 126.315], [33.235, 126.365], [33.243, 126.425],
+      [33.238, 126.510], [33.240, 126.570], [33.255, 126.645], [33.278, 126.725],
+      [33.310, 126.800], [33.335, 126.855], [33.395, 126.905], [33.455, 126.942],
+      [33.500, 126.900], [33.526, 126.850], [33.555, 126.755], [33.545, 126.670],
+      [33.528, 126.590], [33.520, 126.535]
+    ];
+
+    const coastPath = coast.map((p, i) => {
+      const [x, y] = proj(p[0], p[1]);
+      return (i === 0 ? 'M' : 'L') + x + ',' + y;
+    }).join(' ') + ' Z';
+
+    const [hx, hy] = proj(33.3617, 126.5292);
+
+    const routes = {
+      'map-day1': {
+        points: [
+          { n: '1', label: '제주항', lat: 33.519491, lng: 126.535032, dx: 0, dy: -13 },
+          { n: '2', label: '동광양', lat: 33.500473, lng: 126.532732, dx: 26, dy: 4 },
+          { n: '3', label: '성이시돌', lat: 33.347048, lng: 126.327198, dx: 0, dy: -13 },
+          { n: '4', label: '숙소', lat: 33.245739, lng: 126.206847, dx: -18, dy: -12 },
+          { n: '5', label: '사계', lat: 33.235095, lng: 126.307633, dx: 22, dy: 14 }
+        ],
+        segs: [
+          { from: 0, to: 1, mode: 'bus' },
+          { from: 1, to: 2, mode: 'taxi' },
+          { from: 2, to: 3, mode: 'taxi' },
+          { from: 3, to: 4, mode: 'bus' },
+          { from: 4, to: 3, mode: 'taxi', curve: -18 }
+        ]
+      },
+      'map-day2': {
+        points: [
+          { n: '1', label: '숙소', lat: 33.245739, lng: 126.206847, dx: -18, dy: -12 },
+          { n: '2', label: '하모2리', lat: 33.218774, lng: 126.251526, dx: -24, dy: 16 },
+          { n: '3', label: '신화월드', lat: 33.305033, lng: 126.312484, dx: 0, dy: -13 },
+          { n: '4', label: '숙성도 중문', lat: 33.262811, lng: 126.395379, dx: 34, dy: -10 }
+        ],
+        segs: [
+          { from: 0, to: 1, mode: 'bus' },
+          { from: 1, to: 2, mode: 'bus' },
+          { from: 2, to: 3, mode: 'taxi' },
+          { from: 3, to: 0, mode: 'taxi', curve: 22 }
+        ]
+      },
+      'map-day3': {
+        points: [
+          { n: '1', label: '숙소', lat: 33.245739, lng: 126.206847, dx: -18, dy: -12 },
+          { n: '2', label: '협재', lat: 33.393200, lng: 126.240200, dx: -24, dy: -8 },
+          { n: '3', label: '칠성로', lat: 33.514645, lng: 126.526643, dx: -20, dy: 17 },
+          { n: '4', label: '제주항', lat: 33.526346, lng: 126.543840, dx: 24, dy: -10 }
+        ],
+        segs: [
+          { from: 0, to: 1, mode: 'taxi' },
+          { from: 1, to: 2, mode: 'bus' },
+          { from: 2, to: 3, mode: 'bus' }
+        ]
+      }
+    };
+
+    Object.entries(routes).forEach(([id, data]) => {
+      const container = document.getElementById(id);
+      if (!container) return;
+
+      const pts = data.points.map(p => {
+        const [x, y] = proj(p.lat, p.lng);
+        return { ...p, x, y };
+      });
+
+      const segsHtml = data.segs.map(s => {
+        const a = pts[s.from], b = pts[s.to];
+        const color = s.mode === 'bus' ? '#60a5fa' : '#fbbf24';
+        if (s.curve) {
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2 + s.curve;
+          return `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" fill="none" stroke="${color}" stroke-width="2.6" stroke-dasharray="5,3" stroke-linecap="round"/>`;
+        }
+        return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>`;
+      }).join('');
+
+      const pinsHtml = pts.map(p => `
+        <g>
+          <circle cx="${p.x}" cy="${p.y}" r="8" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+          <text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${p.n}</text>
+          <text x="${p.x + p.dx}" y="${p.y + p.dy}" text-anchor="middle" fill="#e4e4e7" font-size="11" font-weight="600" font-family="Pretendard, sans-serif">${p.label}</text>
+        </g>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <path d="${coastPath}" fill="#141419" stroke="#2c2c38" stroke-width="1.6"/>
+          <circle cx="${hx}" cy="${hy}" r="2.5" fill="#3a3a48"/>
+          <text x="${hx}" y="${hy + 13}" text-anchor="middle" fill="#4b4b5c" font-size="10" font-family="Pretendard, sans-serif">한라산</text>
+          ${segsHtml}
+          ${pinsHtml}
+        </svg>
+      `;
+    });
+  })();
+</script>
+
+</body>
+</html>
